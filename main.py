@@ -12,8 +12,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: 1-180 characters; brief: under 25 words.
     assert 1 <= len(ENTRY) <= 180, "entry must be 1-180 characters"
-    assert len(ENTRY.split()) < 25, "entry must stay under 25 words"
+    word_count = len(ENTRY.split())
+    assert word_count < 25, "entry must stay under 25 words"
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     output_path = Path(output_dir) / "entry.txt"
